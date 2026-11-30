@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareHome | Votre santé, notre mission — Dossier Stratégique & Plateforme</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js pour la Carte Stratégique et la Matrice McKinsey -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        care: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        mint: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-care-600 selection:text-white">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#accueil" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-care-600 to-mint-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">Care<span class="text-care-600">Home</span></span>
+                        <span class="hidden sm:block text-[10px] font-medium text-slate-500 uppercase tracking-wider">Votre santé, notre mission</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
+                    <a href="#entreprise" class="px-3 py-2 rounded-lg text-slate-600 hover:text-care-600 hover:bg-care-50 transition">L'Entreprise</a>
+                    <a href="#assist-demo" class="px-3 py-2 rounded-lg text-slate-600 hover:text-care-600 hover:bg-care-50 transition">CareHome Assist</a>
+                    <a href="#interne" class="px-3 py-2 rounded-lg text-slate-600 hover:text-care-600 hover:bg-care-50 transition">Analyse Interne</a>
+                    <a href="#externe" class="px-3 py-2 rounded-lg text-slate-600 hover:text-care-600 hover:bg-care-50 transition">Analyse Externe</a>
+                    <a href="#das-mckinsey" class="px-3 py-2 rounded-lg text-slate-600 hover:text-care-600 hover:bg-care-50 transition">DAS & McKinsey</a>
+                    <a href="#strategies" class="px-3 py-2 rounded-lg text-slate-600 hover:text-care-600 hover:bg-care-50 transition">Stratégies</a>
+                    <a href="#lancement" class="px-3 py-2 rounded-lg text-slate-600 hover:text-care-600 hover:bg-care-50 transition">Plan & SMART</a>
+                </nav>
+
+                <!-- Bouton Action / Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#assist-demo" class="hidden sm:inline-flex items-center gap-2 bg-care-600 hover:bg-care-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Tester l'IA
+                    </a>
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#entreprise" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">1. L'Entreprise & Valeurs</a>
+            <a href="#assist-demo" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">2. Fonctionnalité CareHome Assist</a>
+            <a href="#interne" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">3. Environnement Interne (VRIN, 4P, Chaîne)</a>
+            <a href="#externe" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">4. Environnement Externe (Porter, PESTEL, SWOT)</a>
+            <a href="#das-mckinsey" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">5. Management, DAS & Matrice McKinsey</a>
+            <a href="#strategies" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">6. Stratégies (Porter, Ansoff, Océan Bleu)</a>
+            <a href="#lancement" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-care-50 hover:text-care-600">7. Plan QQOQCCP & Objectifs SMART</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="accueil" class="relative overflow-hidden bg-gradient-to-b from-care-50 via-white to-slate-50 pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-care-100 text-care-800 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-care-600 animate-pulse"></span>
+                        Licence Marketing et Transformation Digitale • 2026/2027
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                        CareHome : <span class="text-transparent bg-clip-text bg-gradient-to-r from-care-600 to-mint-600">Votre santé, notre mission</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        Plateforme numérique de mise en relation et de coordination personnalisée des soins médicaux et paramédicaux à domicile au Maroc. Dossier complet d'analyse stratégique (Étapes 1 & 2).
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#das-mckinsey" class="inline-flex items-center gap-2 bg-care-600 hover:bg-care-700 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-lg shadow-care-600/20 transition">
+                            Explorer l'Analyse Stratégique <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#assist-demo" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold px-6 py-3.5 rounded-2xl shadow-sm transition">
+                            <i data-lucide="bot" class="w-5 h-5 text-mint-600"></i> Simuler CareHome Assist
+                        </a>
+                    </div>
+
+                    <!-- Crédits Académiques -->
+                    <div class="pt-6 border-t border-slate-200/80">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Projet encadré par Pr. Sara LEBBAR — Présenté par :</p>
+                        <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200">Khadija Moutahamil</span>
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200">Fatimazahra Oujilali</span>
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200">Kawtar El-Basbas</span>
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200">Sara Anbari</span>
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200">Khaoula Kandrouchi</span>
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200">Hajar Zougrar</span>
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200">Israe Slaoui</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte de synthèse visuelle -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <div>
+                                <h3 class="font-display font-bold text-slate-900">Architecture du Projet</h3>
+                                <p class="text-xs text-slate-500">Diagnostic (Étape 1) & Choix Stratégiques (Étape 2)</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-mint-100 text-mint-700 text-xs font-bold">Maroc</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-care-50/70">
+                                <div class="p-2.5 rounded-xl bg-care-600 text-white shrink-0">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-slate-900">Management Numérique & Proactif</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Appuyé sur l'innovation transversale <strong>CareHome Assist (IA)</strong> et un interlocuteur humain unique.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-mint-50/70">
+                                <div class="p-2.5 rounded-xl bg-mint-600 text-white shrink-0">
+                                    <i data-lucide="layers" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-slate-900">4 DAS Priorisés via McKinsey</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Priorité 1 : <strong>Seniors (3,65 / 3,55)</strong> & Priorité 2 : <strong>Soins infirmiers (3,55 / 3,35)</strong>.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-amber-50/70">
+                                <div class="p-2.5 rounded-xl bg-amber-500 text-white shrink-0">
+                                    <i data-lucide="compass" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-slate-900">Stratégie Océan Bleu & Différenciation</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Créneau hybride libre combinant offre diversifiée (Groupe 1) et suivi personnalisé (Groupe 2).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 text-slate-200 p-4 rounded-2xl text-xs leading-relaxed">
+                            <strong class="text-amber-400">Note méthodologique :</strong> CareHome n'ayant pas encore de clients au lancement, les notations McKinsey constituent des hypothèses de départ à valider lors de l'Étape 3 (questionnaire et entretiens).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PARTIE 1 : L'ENTREPRISE ==================== -->
+    <section id="entreprise" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Partie 1 • Identité & Vision</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Présentation de CareHome</h2>
+            <p class="text-slate-600 mt-3">
+                Chez CareHome, nous ne nous contentons pas de mettre en relation les patients et les professionnels. Nous accompagnons chaque demande, de l'identification du besoin jusqu'au suivi de la prestation.
+            </p>
+        </div>
+
+        <!-- Cibles & Mission -->
+        <div class="grid md:grid-cols-3 gap-6 mb-14">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-2xl bg-care-100 text-care-600 flex items-center justify-center mb-4">
+                    <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Patients & Seniors</h3>
+                <p class="text-sm text-slate-600">Patients, personnes âgées et personnes dépendantes nécessitant un maintien à domicile serein et sécurisé.</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-2xl bg-mint-100 text-mint-600 flex items-center justify-center mb-4">
+                    <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Familles & Aidants</h3>
+                <p class="text-sm text-slate-600">Familles et aidants familiaux en recherche d'un accompagnement fiable, vérifié et coordonné sans charge mentale.</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
+                    <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Soins & Rééducation</h3>
+                <p class="text-sm text-slate-600">Soins infirmiers, garde-malade, aide quotidienne, kinésithérapie et rééducation à domicile.</p>
+            </div>
+        </div>
+
+        <!-- Les 5 Valeurs Fondamentales -->
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm mb-12">
+            <h3 class="font-display text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2.5">
+                <i data-lucide="award" class="w-6 h-6 text-care-600"></i> Les 5 Valeurs Fondamentales
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-care-600 text-white font-bold text-sm mb-3">1</span>
+                    <h4 class="font-bold text-slate-900">La Confiance</h4>
+                    <p class="text-xs text-slate-600 mt-1">Des soins entre de bonnes mains grâce à la vérification stricte des diplômes.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-care-600 text-white font-bold text-sm mb-3">2</span>
+                    <h4 class="font-bold text-slate-900">L'Accessibilité</h4>
+                    <p class="text-xs text-slate-600 mt-1">Les soins à domicile plus facilement accessibles, même en cas de difficulté d'expression.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-care-600 text-white font-bold text-sm mb-3">3</span>
+                    <h4 class="font-bold text-slate-900">La Transparence</h4>
+                    <p class="text-xs text-slate-600 mt-1">Chaque prestation, qualification et tarification présentées en toute clarté.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-care-600 text-white font-bold text-sm mb-3">4</span>
+                    <h4 class="font-bold text-slate-900">La Bienveillance</h4>
+                    <p class="text-xs text-slate-600 mt-1">Le patient et sa dignité placés au cœur absolu de chaque décision.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-care-600 text-white font-bold text-sm mb-3">5</span>
+                    <h4 class="font-bold text-slate-900">La Responsabilité</h4>
+                    <p class="text-xs text-slate-600 mt-1">Un accompagnement suivi, sécurisé et conforme au cadre juridique de la santé.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Culture, 4 Piliers & Formules Standard / Premium -->
+        <div class="grid lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                <h3 class="font-display text-xl font-bold text-slate-900 mb-4">Culture Souhaitée & 4 Piliers Fondateurs</h3>
+                <ul class="space-y-3 text-sm text-slate-600 mb-6">
+                    <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-mint-600 shrink-0 mt-0.5"></i><span><strong>Approche humaine :</strong> Besoins des bénéficiaires et familles au centre absolu du service.</span></li>
+                    <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-mint-600 shrink-0 mt-0.5"></i><span><strong>Coordination professionnelle :</strong> Analyser, vérifier et proposer un intervenant adapté sans que le client cherche seul.</span></li>
+                    <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-mint-600 shrink-0 mt-0.5"></i><span><strong>Amélioration continue :</strong> Structuration basée sur retours clients, réclamations et KPIs.</span></li>
+                    <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-mint-600 shrink-0 mt-0.5"></i><span><strong>Le numérique comme moyen :</strong> L'innovation est un levier de simplification, jamais une fin en soi.</span></li>
+                </ul>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-care-50 border border-care-100">
+                        <div class="font-bold text-care-900 text-sm">1. Centralisation</div>
+                        <p class="text-xs text-slate-600 mt-1">Plusieurs catégories de soins sur une plateforme unique.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-care-50 border border-care-100">
+                        <div class="font-bold text-care-900 text-sm">2. Personnalisation</div>
+                        <p class="text-xs text-slate-600 mt-1">Recommandation selon besoin, compétences et disponibilités.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-care-50 border border-care-100">
+                        <div class="font-bold text-care-900 text-sm">3. Confiance</div>
+                        <p class="text-xs text-slate-600 mt-1">Qualifications vérifiées et avis d'expérience certifiés.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-care-50 border border-care-100">
+                        <div class="font-bold text-care-900 text-sm">4. Simplicité</div>
+                        <p class="text-xs text-slate-600 mt-1">Un interlocuteur unique de la demande à la réservation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formules de Service -->
+            <div class="bg-gradient-to-br from-slate-900 to-care-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-care-200 text-xs font-semibold mb-3">Offre Commerciale</span>
+                    <h3 class="font-display text-2xl font-bold mb-2">Deux Formules de Service Adaptées</h3>
+                    <p class="text-sm text-slate-300 mb-6">Conçues pour répondre à la fois aux besoins ponctuels et à l'accompagnement régulier des personnes dépendantes.</p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+                            <div class="text-xs font-bold uppercase tracking-wider text-care-300">Formule Standard</div>
+                            <div class="text-lg font-bold mt-1">Accès Classique</div>
+                            <ul class="mt-3 space-y-2 text-xs text-slate-200">
+                                <li>• Mise en relation avec un pro vérifié</li>
+                                <li>• Accès à CareHome Assist</li>
+                                <li>• Suivi post-intervention & évaluation</li>
+                                <li>• Paiement à la prestation</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-gradient-to-b from-care-600/40 to-mint-600/30 border border-mint-400/40 backdrop-blur-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-mint-300">Formule Premium</span>
+                                <span class="px-2 py-0.5 rounded bg-mint-500 text-slate-950 text-[10px] font-extrabold">PRIORITÉ</span>
+                            </div>
+                            <div class="text-lg font-bold mt-1">Suivi Renforcé</div>
+                            <ul class="mt-3 space-y-2 text-xs text-slate-100">
+                                <li>• Priorité d'intervention (selon zone)</li>
+                                <li>• Coordinateur dédié & planning régulier</li>
+                                <li>• Remplacement rapide en cas d'imprévu</li>
+                                <li>• Bilan de suivi périodique famille</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-300 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-mint-400 shrink-0"></i>
+                    <span>Modèle hybride : commissions, abonnements et partenariats mutuelles/cliniques.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DÉMO INTERACTIVE : CAREHOME ASSIST ==================== -->
+    <section id="assist-demo" class="py-16 bg-care-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-500/20 text-mint-300 text-xs font-bold">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Innovation Transversale (IA + Humain)
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+                        CareHome Assist : l'accessibilité au service du soin
+                    </h2>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        <strong>CareHome Assist n'est pas un DAS</strong>, mais un outil technologique transversal au service des 4 DAS. Il concrétise la valeur d'accessibilité pour les seniors ou patients ayant des difficultés de communication verbale.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-xl bg-white/10 text-care-300"><i data-lucide="accessibility" class="w-4 h-4"></i></div>
+                            <div><strong>Interface adaptée :</strong> Saisie simplifiée par boutons visuels ou texte libre.</div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-xl bg-white/10 text-mint-300"><i data-lucide="file-check-2" class="w-4 h-4"></i></div>
+                            <div><strong>Assistance IA :</strong> Structuration automatique des symptômes et besoins en un résumé clair et vérifiable.</div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-xl bg-white/10 text-amber-300"><i data-lucide="user-check" class="w-4 h-4"></i></div>
+                            <div><strong>Hybridation :</strong> Ne remplace jamais l'évaluation et le contact humain final d'un coordinateur de santé.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulateur Interactif CareHome Assist -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-care-600 text-white flex items-center justify-center">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">Prototype Interactif — CareHome Assist</h3>
+                                    <p class="text-xs text-slate-500">Exprimez un besoin pour générer une fiche de coordination</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold">Démo Live</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Sélection rapide (accessibilité visuelle)</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                    <button type="button" onclick="selectAssistPreset('senior')" class="assist-preset p-2.5 rounded-xl border border-slate-200 hover:border-care-500 hover:bg-care-50 text-left transition">
+                                        <div class="text-base mb-1">👵</div>
+                                        <div class="text-xs font-bold text-slate-800">Aide Senior</div>
+                                        <div class="text-[11px] text-slate-500">DAS 2 (Priorité 1)</div>
+                                    </button>
+                                    <button type="button" onclick="selectAssistPreset('infirmier')" class="assist-preset p-2.5 rounded-xl border border-slate-200 hover:border-care-500 hover:bg-care-50 text-left transition">
+                                        <div class="text-base mb-1">💉</div>
+                                        <div class="text-xs font-bold text-slate-800">Soins Infirmiers</div>
+                                        <div class="text-[11px] text-slate-500">DAS 1 (Priorité 2)</div>
+                                    </button>
+                                    <button type="button" onclick="selectAssistPreset('kine')" class="assist-preset p-2.5 rounded-xl border border-slate-200 hover:border-care-500 hover:bg-care-50 text-left transition">
+                                        <div class="text-base mb-1">🦿</div>
+                                        <div class="text-xs font-bold text-slate-800">Kinésithérapie</div>
+                                        <div class="text-[11px] text-slate-500">DAS 3 (Phase 2)</div>
+                                    </button>
+                                    <button type="button" onclick="selectAssistPreset('medecin')" class="assist-preset p-2.5 rounded-xl border border-slate-200 hover:border-care-500 hover:bg-care-50 text-left transition">
+                                        <div class="text-base mb-1">🩺</div>
+                                        <div class="text-xs font-bold text-slate-800">Médecin</div>
+                                        <div class="text-[11px] text-slate-500">DAS 4 (Reporté)</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="assist-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">2. Description libre du besoin (patient ou aidant)</label>
+                                <textarea id="assist-input" rows="2" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-care-500 focus:border-care-500 outline-none" placeholder="Ex: Ma mère de 78 ans sort de l'hôpital et a besoin d'une garde-malade bienveillante ainsi que d'un changement de pansement chaque matin..."></textarea>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2 text-xs text-slate-500">
+                                    <i data-lucide="lock" class="w-3.5 h-3.5 text-care-600"></i> Données chiffrées & validées par l'utilisateur
+                                </div>
+                                <button type="button" onclick="generateAssistSummary()" class="bg-care-600 hover:bg-care-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                                    <i data-lucide="wand-2" class="w-4 h-4"></i> Structurer la demande (IA)
+                                </button>
+                            </div>
+
+                            <!-- Résultat généré -->
+                            <div id="assist-output" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 border border-care-200 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-care-700">Résumé Structuré pour le Coordinateur Humain</span>
+                                    <span id="assist-das-badge" class="px-2.5 py-0.5 rounded-full bg-care-600 text-white text-[11px] font-bold"></span>
+                                </div>
+                                <p id="assist-summary-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                                <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span class="text-mint-700 font-semibold">✓ Étape suivante : Validation humaine & matching sous 24h</span>
+                                    <button type="button" onclick="confirmAssistBooking()" class="px-3 py-1.5 rounded-lg bg-mint-600 hover:bg-mint-700 text-white font-semibold transition">Valider et transmettre</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PARTIE 2 : ENVIRONNEMENT INTERNE ==================== -->
+    <section id="interne" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Partie 2 • Diagnostic Interne (Étape 1)</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Ressources VRIN, Chaîne de Valeur & 4P</h2>
+            <p class="text-slate-600 mt-3">Évaluation des capacités internes et des avantages concurrentiels potentiels de CareHome.</p>
+        </div>
+
+        <!-- Onglets Internes -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="switchTab('interne', 'vrin')" id="btn-interne-vrin" class="tab-btn-interne px-5 py-2.5 rounded-xl text-sm font-bold bg-care-600 text-white shadow-sm transition">1. Analyse VRIN</button>
+            <button onclick="switchTab('interne', 'chaine')" id="btn-interne-chaine" class="tab-btn-interne px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">2. Chaîne de Valeur (Porter)</button>
+            <button onclick="switchTab('interne', '4p')" id="btn-interne-4p" class="tab-btn-interne px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">3. Marketing Mix (4P)</button>
+            <button onclick="switchTab('interne', 'avantages')" id="btn-interne-avantages" class="tab-btn-interne px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">4. Avantages Concurrentiels</button>
+        </div>
+
+        <!-- Contenu VRIN -->
+        <div id="tab-interne-vrin" class="tab-content-interne grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-care-600 text-white font-display font-extrabold flex items-center justify-center text-lg">V</span>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Valeur (Value)</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm text-slate-600">
+                    <li><strong>Capital Humain :</strong> Réseau de pros diplômés et contrôle qualité strict créant un climat de confiance indispensable.</li>
+                    <li><strong>Efficacité :</strong> Centralisation des soins et base de données facilitant l'organisation globale.</li>
+                    <li><strong>Accessibilité :</strong> CareHome Assist simplifie l'expression des besoins des personnes ayant du mal à communiquer.</li>
+                    <li><strong>Image :</strong> Réputation et partenariats solides agissant comme leviers d'acquisition.</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-mint-600 text-white font-display font-extrabold flex items-center justify-center text-lg">R</span>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Rareté (Rarity)</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm text-slate-600">
+                    <li><strong>Standardisation du marché :</strong> Les outils tech et bases de données sont aussi maîtrisés par les concurrents.</li>
+                    <li><strong>Savoir-faire unique :</strong> La coordination personnalisée via un <em>interlocuteur unique</em> représente une réelle différenciation.</li>
+                    <li><strong>Actifs à long terme :</strong> Une réputation de confiance et des partenariats officiels solides restent complexes à bâtir d'emblée.</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-display font-extrabold flex items-center justify-center text-lg">I</span>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Imitabilité (Imitability)</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm text-slate-600">
+                    <li><strong>Faciles à copier :</strong> Les outils logiciels et processus internes purs sont reproductibles à bas coût.</li>
+                    <li><strong>Temps d'apprentissage :</strong> Recruter des profils fiables et nouer des partenariats formels exige temps et rigueur.</li>
+                    <li><strong>Barrière forte (Intangible) :</strong> La réputation positive auprès des familles et le savoir-faire de coordination face aux urgences sont très difficiles à copier.</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-amber-600 text-white font-display font-extrabold flex items-center justify-center text-lg">N</span>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Non-Substituabilité</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm text-slate-600">
+                    <li><strong>Substituts directs simples :</strong> Risque de contournement via appels directs ou groupes WhatsApp.</li>
+                    <li><strong>Solutions alternatives :</strong> Recommandations informelles ou aide d'aidants familiaux.</li>
+                    <li><strong>Le pilier irremplaçable :</strong> Une gestion coordonnée, sereine et pérenne de soins complexes ne peut être substituée par des solutions de fortune.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contenu Chaîne de Valeur -->
+        <div id="tab-interne-chaine" class="tab-content-interne hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-xl text-care-800 mb-4">AP 1. Activités Principales</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="p-4 rounded-2xl bg-care-50 border border-care-100">
+                        <div class="text-xs font-bold text-care-700 mb-1">1. Logistique interne</div>
+                        <p class="text-xs text-slate-600">Canaux multiples (web, tél, CareHome Assist) et qualification précise des besoins.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-care-50 border border-care-100">
+                        <div class="text-xs font-bold text-care-700 mb-1">2. Opérations & Coord.</div>
+                        <p class="text-xs text-slate-600">Matching du professionnel le plus adapté, vérification des dispos et planification.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-care-50 border border-care-100">
+                        <div class="text-xs font-bold text-care-700 mb-1">3. Logistique externe</div>
+                        <p class="text-xs text-slate-600">Mise en relation sécurisée famille/intervenant et transmission des consignes de soin.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-care-50 border border-care-100">
+                        <div class="text-xs font-bold text-care-700 mb-1">4. Après-prestation</div>
+                        <p class="text-xs text-slate-600">Enquêtes systématiques de satisfaction, gestion des réclamations et imprévus.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-care-50 border border-care-100">
+                        <div class="text-xs font-bold text-care-700 mb-1">5. Marketing & Ventes</div>
+                        <p class="text-xs text-slate-600">Promotion des formules Standard/Premium et acquisition digitale rassurante.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-xl text-mint-800 mb-4">AS 2. Activités de Soutien</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-mint-50 border border-mint-100">
+                        <div class="text-xs font-bold text-mint-800 mb-1">1. Infrastructure</div>
+                        <p class="text-xs text-slate-600">Supervision administrative, financière et respect strict du cadre juridique de santé.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-mint-50 border border-mint-100">
+                        <div class="text-xs font-bold text-mint-800 mb-1">2. Gestion des RH</div>
+                        <p class="text-xs text-slate-600">Recrutement sélectif, vérification des certifications et contrôle qualité continu.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-mint-50 border border-mint-100">
+                        <div class="text-xs font-bold text-mint-800 mb-1">3. Dév. Technologique</div>
+                        <p class="text-xs text-slate-600">Maintenance plateforme, IA CareHome Assist et chiffrement des données médicales.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-mint-50 border border-mint-100">
+                        <div class="text-xs font-bold text-mint-800 mb-1">4. Partenariats & Achats</div>
+                        <p class="text-xs text-slate-600">Sourcing de prestataires certifiés et alliances avec mutuelles et cliniques locales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenu 4P -->
+        <div id="tab-interne-4p" class="tab-content-interne hidden grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-4">Produit (Service)</h3>
+                <div class="space-y-3 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 text-emerald-950">
+                        <strong class="text-emerald-700 block mb-1">Forces :</strong>
+                        Offre diversifiée (infirmier, garde-malade, seniors, kiné), centralisation complète, parcours en 7 étapes (inscription à l'évaluation), gestion des réclamations.
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-rose-50 text-rose-950">
+                        <strong class="text-rose-700 block mb-1">Faiblesses :</strong>
+                        Responsabilités à définir par métier, qualité dépendante du sérieux des intervenants, outil à garder très simple pour les aînés, contrôle qualité à verrouiller avant lancement.
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-4">Prix (Modèle économique)</h3>
+                <div class="space-y-3 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 text-emerald-950">
+                        <strong class="text-emerald-700 block mb-1">Forces :</strong>
+                        Revenus combinables (commissions, abonnements, mise en relation, partenariats), modalités de paiement adaptables, diversification limitant la dépendance.
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-rose-50 text-rose-950">
+                        <strong class="text-rose-700 block mb-1">Faiblesses :</strong>
+                        Tarifs et commissions non encore fixés, adaptation nécessaire au pouvoir d'achat marocain, équilibre délicat accessibilité/coûts, risque de perte de confiance si manque de transparence.
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-4">Place (Distribution)</h3>
+                <div class="space-y-3 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 text-emerald-950">
+                        <strong class="text-emerald-700 block mb-1">Forces :</strong>
+                        Recherche centralisée sans appeler plusieurs pros, filtrage par prestation et localisation, extension progressive vers de nouvelles zones.
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-rose-50 text-rose-950">
+                        <strong class="text-rose-700 block mb-1">Faiblesses :</strong>
+                        Dépendance à Internet et à la maîtrise du numérique, couverture géographique liée au nombre de professionnels recrutés par zone, coûts d'expansion.
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-4">Promotion (Communication)</h3>
+                <div class="space-y-3 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 text-emerald-950">
+                        <strong class="text-emerald-700 block mb-1">Forces :</strong>
+                        Marketing digital et réseaux sociaux ciblés familles, partenariats avec établissements de santé, différenciation par la vérification et les avis crédibles.
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-rose-50 text-rose-950">
+                        <strong class="text-rose-700 block mb-1">Faiblesses :</strong>
+                        Aucune notoriété établie au lancement ; dans la santé (secteur de confiance), la publicité seule ne suffit pas sans preuves crédibles.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenu Avantages Concurrentiels -->
+        <div id="tab-interne-avantages" class="tab-content-interne hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <i data-lucide="user-plus" class="w-7 h-7 text-care-600 mb-3"></i>
+                <h4 class="font-bold text-slate-900">Intermédiation personnalisée</h4>
+                <p class="text-xs text-slate-600 mt-1.5">Recommandation sur mesure selon qualifications et disponibilités, pas un simple annuaire.</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <i data-lucide="eye" class="w-7 h-7 text-care-600 mb-3"></i>
+                <h4 class="font-bold text-slate-900">Transparence totale</h4>
+                <p class="text-xs text-slate-600 mt-1.5">Affichage clair des diplômes, expériences et informations utiles avant validation.</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <i data-lucide="headphones" class="w-7 h-7 text-care-600 mb-3"></i>
+                <h4 class="font-bold text-slate-900">Coordination centralisée</h4>
+                <p class="text-xs text-slate-600 mt-1.5">Un interlocuteur unique qui gère tout le parcours jusqu'à la réservation et au-delà.</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <i data-lucide="sliders" class="w-7 h-7 text-mint-600 mb-3"></i>
+                <h4 class="font-bold text-slate-900">Flexibilité des formules</h4>
+                <p class="text-xs text-slate-600 mt-1.5">Choix entre formule Standard (ponctuel) et Premium (priorité et suivi régulier).</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <i data-lucide="check-square" class="w-7 h-7 text-mint-600 mb-3"></i>
+                <h4 class="font-bold text-slate-900">Suivi de la qualité</h4>
+                <p class="text-xs text-slate-600 mt-1.5">Retours clients systématiques, traitement des réclamations et réévaluation des pros.</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                <i data-lucide="sparkles" class="w-7 h-7 text-mint-600 mb-3"></i>
+                <h4 class="font-bold text-slate-900">CareHome Assist (IA)</h4>
+                <p class="text-xs text-slate-600 mt-1.5">Accessibilité numérique assistée par IA avec validation finale par l'utilisateur.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PARTIE 3 : ENVIRONNEMENT EXTERNE ==================== -->
+    <section id="externe" class="py-16 lg:py-24 bg-slate-100/80 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Partie 3 • Diagnostic Externe (Étape 1)</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">5 Forces de Porter, PESTEL, SWOT & Carte Stratégique</h2>
+                <p class="text-slate-600 mt-3">Analyse du micro-environnement, du macro-environnement marocain et du positionnement concurrentiel.</p>
+            </div>
+
+            <!-- 5 Forces de Porter -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
+                <h3 class="font-display font-bold text-xl text-slate-900 mb-5 flex items-center gap-2">
+                    <i data-lucide="shield-alert" class="w-6 h-6 text-care-600"></i> Micro-Environnement : Les 5 Forces de Porter
+                </h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <span class="text-xs font-extrabold text-care-600">1. Clients</span>
+                        <h4 class="font-bold text-sm text-slate-900 mt-1">Pouvoir de négociation</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">Les familles comparent attentivement les prix, la qualité des soins, la sécurité et les garanties avant de choisir.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <span class="text-xs font-extrabold text-care-600">2. Nouveaux entrants</span>
+                        <h4 class="font-bold text-sm text-slate-900 mt-1">Menace modérée</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">Nouvelles structures ou plateformes possibles, mais freinées par les investissements et autorisations sanitaires.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <span class="text-xs font-extrabold text-care-600">3. Fournisseurs</span>
+                        <h4 class="font-bold text-sm text-slate-900 mt-1">Soignants & matériel</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">Professionnels indépendants, fournisseurs de matériel médical et médicaments influençant les coûts et la disponibilité.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <span class="text-xs font-extrabold text-care-600">4. Substituts</span>
+                        <h4 class="font-bold text-sm text-slate-900 mt-1">Solutions alternatives</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">Maisons de retraite, entraide familiale informelle ou prise de contact directe hors plateforme (WhatsApp).</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <span class="text-xs font-extrabold text-care-600">5. Concurrence</span>
+                        <h4 class="font-bold text-sm text-slate-900 mt-1">Intensité forte</h4>
+                        <p class="text-xs text-slate-600 mt-1.5">Forte concurrence des plateformes médicales existantes, cliniques et centres spécialisés exigeant une forte différenciation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTEL & SWOT -->
+            <div class="grid lg:grid-cols-12 gap-8 mb-8">
+                <!-- PESTEL (6 colonnes) -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-5">Macro-Environnement : Analyse PESTEL</h3>
+                    <div class="grid sm:grid-cols-2 gap-3.5 text-xs">
+                        <div class="p-4 rounded-2xl bg-blue-50/80 border border-blue-100">
+                            <div class="font-extrabold text-blue-700 text-sm mb-1">01. P — Politique</div>
+                            <p class="text-slate-700">Politiques publiques d'amélioration de l'accès aux soins et modernisation du système de santé marocain.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-100">
+                            <div class="font-extrabold text-sky-700 text-sm mb-1">02. E — Économique</div>
+                            <p class="text-slate-700">Pouvoir d'achat des ménages, coût des prestations et recherche de rentabilité des services à domicile.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-100">
+                            <div class="font-extrabold text-indigo-700 text-sm mb-1">03. S — Socioculturel</div>
+                            <p class="text-slate-700">Vieillissement de la population, rôle central des familles et besoins croissants d'accompagnement à domicile.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-cyan-50/80 border border-cyan-100">
+                            <div class="font-extrabold text-cyan-700 text-sm mb-1">04. T — Technologique</div>
+                            <p class="text-slate-700">Essor des plateformes numériques, gestion digitale des réservations et intégration de l'IA (CareHome Assist).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-100">
+                            <div class="font-extrabold text-emerald-700 text-sm mb-1">05. E — Écologique</div>
+                            <p class="text-slate-700">Réduction possible de certains déplacements patients et limitation du papier grâce à la dématérialisation.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+                            <div class="font-extrabold text-slate-800 text-sm mb-1">06. L — Légal</div>
+                            <p class="text-slate-700">Qualifications obligatoires des intervenants, réglementation des actes de santé et protection des données personnelles.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SWOT (6 colonnes) -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-5">Synthèse : Matrice SWOT</h3>
+                    <div class="grid sm:grid-cols-2 gap-3.5 text-xs">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <div class="font-extrabold text-emerald-800 text-sm mb-2">S — FORCES</div>
+                            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                                <li>Services à domicile centralisés et offre diversifiée.</li>
+                                <li>Sélection personnalisée et qualifications vérifiées.</li>
+                                <li>Formules Standard / Premium et suivi des prestations.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                            <div class="font-extrabold text-amber-800 text-sm mb-2">W — FAIBLESSES</div>
+                            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                                <li>Dépendance à la disponibilité des pros indépendants.</li>
+                                <li>Coordination complexe entre plusieurs spécialités.</li>
+                                <li>Notoriété et confiance à construire ; faisabilité à valider.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                            <div class="font-extrabold text-sky-800 text-sm mb-2">O — OPPORTUNITÉS</div>
+                            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                                <li>Forte demande potentielle de soins et d'aide à domicile.</li>
+                                <li>Développement des outils numériques de e-santé.</li>
+                                <li>Partenariats possibles avec cliniques et associations.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                            <div class="font-extrabold text-rose-800 text-sm mb-2">T — MENACES</div>
+                            <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                                <li>Concurrence des plateformes et contacts directs.</li>
+                                <li>Difficultés de recrutement et de fidélisation des pros.</li>
+                                <li>Contraintes réglementaires, données et risques qualité.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Groupes Stratégiques & Carte Interactive -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6">
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Carte des Groupes Stratégiques (Maroc)</h3>
+                        <p class="text-xs text-slate-500 mb-4">Positionnement hybride cible de CareHome (Étendue : 4/5 • Spécialisation domicile : 5/5)</p>
+                        <div class="relative h-80 w-full">
+                            <canvas id="strategicGroupsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                                    <tr>
+                                        <th class="p-3">Acteur</th>
+                                        <th class="p-3">Groupe</th>
+                                        <th class="p-3 text-center">Gamme</th>
+                                        <th class="p-3 text-center">Spéc.</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr><td class="p-2.5 font-semibold">Omnidoc Santé</td><td class="p-2.5 text-emerald-700">G1 : Offres diversifiées</td><td class="p-2.5 text-center">4</td><td class="p-2.5 text-center">4</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">Sahha</td><td class="p-2.5 text-emerald-700">G1 : Offres diversifiées</td><td class="p-2.5 text-center">5</td><td class="p-2.5 text-center">3</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">My Health Assistance</td><td class="p-2.5 text-emerald-700">G1 : Offres diversifiées</td><td class="p-2.5 text-center">5</td><td class="p-2.5 text-center">4</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">Inaya by Locamed</td><td class="p-2.5 text-amber-700">G2 : Spécialistes accomp.</td><td class="p-2.5 text-center">3</td><td class="p-2.5 text-center">5</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">RdaHOME</td><td class="p-2.5 text-amber-700">G2 : Spécialistes accomp.</td><td class="p-2.5 text-center">2</td><td class="p-2.5 text-center">5</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">Medecin-a-domicile.ma</td><td class="p-2.5 text-indigo-700">G3 : Généralistes / ciblées</td><td class="p-2.5 text-center">3</td><td class="p-2.5 text-center">4</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">DabaDoc</td><td class="p-2.5 text-indigo-700">G3 : Généralistes / ciblées</td><td class="p-2.5 text-center">3</td><td class="p-2.5 text-center">2</td></tr>
+                                    <tr class="bg-rose-50/80 font-bold text-rose-900">
+                                        <td class="p-2.5">CareHome (Cible)</td>
+                                        <td class="p-2.5">Hybride (G1 & G2)</td>
+                                        <td class="p-2.5 text-center">4</td>
+                                        <td class="p-2.5 text-center">5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-care-50 border border-care-100 text-xs text-slate-700 leading-relaxed">
+                            <strong>Analyse du créneau libre :</strong> Le Groupe 1 offre un catalogue large mais une coordination limitée ; le Groupe 2 assure un fort suivi seniors mais sur une gamme étroite. <strong>CareHome</strong> vise l'espace hybride libre alliant largeur d'offre et suivi personnalisé.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÉTAPE 2 : MANAGEMENT, DAS & MATRICE MCKINSEY ==================== -->
+    <section id="das-mckinsey" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Étape 2 • Analyse Stratégique Approfondie</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Management, Segmentation en DAS & Matrice McKinsey</h2>
+            <p class="text-slate-600 mt-3">Choix du mode de pilotage, découpage en 4 Domaines d'Activité Stratégiques et évaluation pondérée du portefeuille.</p>
+        </div>
+
+        <!-- 1. Type de Management -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="font-display font-bold text-xl text-slate-900">1. Le Type de Management Retenu</h3>
+                    <p class="text-xs text-slate-500">Choix : Management <strong>numérique et proactif</strong>, appuyé sur l'innovation (CareHome Assist).</p>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-xl bg-care-100 text-care-800 text-xs font-bold">Rejet du management réactif & par acquisition</span>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                <div class="p-4 rounded-2xl bg-care-50 border border-care-200">
+                    <div class="font-extrabold text-care-900 text-sm">Numérique</div>
+                    <div class="text-[11px] text-care-700 font-medium mb-2">Westerman, Bonnet & McAfee (2014)</div>
+                    <p class="text-slate-700">Recherche, réservation, coordination et suivi entièrement digitalisés via la plateforme.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-mint-50 border border-mint-200">
+                    <div class="font-extrabold text-mint-900 text-sm">Proactif</div>
+                    <div class="text-[11px] text-mint-700 font-medium mb-2">Hamel (1994)</div>
+                    <p class="text-slate-700">Anticipation du vieillissement démographique et fixation d'objectifs SMART dès le lancement.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                    <div class="font-extrabold text-indigo-900 text-sm">Innovant</div>
+                    <div class="text-[11px] text-indigo-700 font-medium mb-2">Christensen (1997)</div>
+                    <p class="text-slate-700">L'innovation comme moteur stratégique via la fonctionnalité d'aide IA <strong>CareHome Assist</strong>.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="font-extrabold text-slate-900 text-sm">Formulatif</div>
+                    <div class="text-[11px] text-slate-500 font-medium mb-2">Mintzberg (1994)</div>
+                    <p class="text-slate-700">Stratégie formulée à partir des diagnostics internes et externes de l'Étape 1 (SWOT, PESTEL, Porter).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Les 4 DAS -->
+        <div class="mb-12">
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-4">2. Les Quatre Domaines d'Activité Stratégiques (DAS)</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white p-5 rounded-3xl border-2 border-mint-500 shadow-sm relative">
+                    <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-mint-600 text-white text-[10px] font-extrabold">PRIORITÉ 1</span>
+                    <div class="text-xs font-bold text-mint-700">DAS 2</div>
+                    <h4 class="font-display font-bold text-base text-slate-900 mt-1">Garde-malade & accompagnement seniors</h4>
+                    <p class="text-xs text-slate-500 mt-2"><strong>Clients :</strong> Personnes âgées, aidants</p>
+                    <p class="text-xs text-slate-700 mt-1"><strong>FCS clé :</strong> Confiance et suivi dans la durée.</p>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border-2 border-care-500 shadow-sm relative">
+                    <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-care-600 text-white text-[10px] font-extrabold">PRIORITÉ 2</span>
+                    <div class="text-xs font-bold text-care-700">DAS 1</div>
+                    <h4 class="font-display font-bold text-base text-slate-900 mt-1">Soins infirmiers à domicile</h4>
+                    <p class="text-xs text-slate-500 mt-2"><strong>Clients :</strong> Patients, familles</p>
+                    <p class="text-xs text-slate-700 mt-1"><strong>FCS clé :</strong> Rapidité et fiabilité des infirmiers.</p>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm relative">
+                    <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold">PRIORITÉ 3</span>
+                    <div class="text-xs font-bold text-amber-700">DAS 3</div>
+                    <h4 class="font-display font-bold text-base text-slate-900 mt-1">Kinésithérapie et rééducation</h4>
+                    <p class="text-xs text-slate-500 mt-2"><strong>Clients :</strong> Patients en rééducation</p>
+                    <p class="text-xs text-slate-700 mt-1"><strong>FCS clé :</strong> Qualification et disponibilité des kinés.</p>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm relative opacity-90">
+                    <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-slate-500 text-white text-[10px] font-extrabold">PRIORITÉ 4 (REPORTÉ)</span>
+                    <div class="text-xs font-bold text-slate-600">DAS 4</div>
+                    <h4 class="font-display font-bold text-base text-slate-900 mt-1">Consultations de médecins à domicile</h4>
+                    <p class="text-xs text-slate-500 mt-2"><strong>Clients :</strong> Patients, familles</p>
+                    <p class="text-xs text-slate-700 mt-1"><strong>FCS clé :</strong> Disponibilité et conformité réglementaire.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Matrice McKinsey (Tableaux + Visualisation 9 cases) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8">
+            <div class="border-b border-slate-100 pb-4">
+                <h3 class="font-display font-bold text-xl text-slate-900">3. Analyse du Portefeuille : Matrice McKinsey (9 cases)</h3>
+                <p class="text-xs text-slate-600 mt-1">
+                    <strong>Pourquoi McKinsey et non BCG ?</strong> CareHome n'ayant pas encore de clients (part de marché relative ≈ 0), la matrice BCG placerait tous les DAS en « Dilemmes ». McKinsey permet d'évaluer finement les activités potentielles sur 9 cases.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Tableaux de notation pondérée -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Étape A : Attrait du marché -->
+                    <div>
+                        <h4 class="font-bold text-sm text-care-800 mb-2">Étape A : Évaluation de l'Attrait du Marché (Note / 5)</h4>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                                    <tr>
+                                        <th class="p-2.5">Critère d'attrait</th>
+                                        <th class="p-2.5 text-center">Poids</th>
+                                        <th class="p-2.5 text-center">DAS 1</th>
+                                        <th class="p-2.5 text-center bg-mint-50/70">DAS 2</th>
+                                        <th class="p-2.5 text-center">DAS 3</th>
+                                        <th class="p-2.5 text-center">DAS 4</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr><td class="p-2">Intensité concurrentielle</td><td class="p-2 text-center">0,15</td><td class="p-2 text-center">3</td><td class="p-2 text-center bg-mint-50/40">3</td><td class="p-2 text-center">3</td><td class="p-2 text-center">2</td></tr>
+                                    <tr><td class="p-2">Barrières à l'entrée</td><td class="p-2 text-center">0,05</td><td class="p-2 text-center">2</td><td class="p-2 text-center bg-mint-50/40">2</td><td class="p-2 text-center">2</td><td class="p-2 text-center">2</td></tr>
+                                    <tr><td class="p-2">Produits de substitution</td><td class="p-2 text-center">0,10</td><td class="p-2 text-center">3</td><td class="p-2 text-center bg-mint-50/40">2</td><td class="p-2 text-center">3</td><td class="p-2 text-center">2</td></tr>
+                                    <tr><td class="p-2">Réglementation</td><td class="p-2 text-center">0,15</td><td class="p-2 text-center">3</td><td class="p-2 text-center bg-mint-50/40">4</td><td class="p-2 text-center">3</td><td class="p-2 text-center">2</td></tr>
+                                    <tr><td class="p-2">Marges commerciales</td><td class="p-2 text-center">0,15</td><td class="p-2 text-center">3</td><td class="p-2 text-center bg-mint-50/40">3</td><td class="p-2 text-center">3</td><td class="p-2 text-center">3</td></tr>
+                                    <tr><td class="p-2">Croissance de la demande</td><td class="p-2 text-center">0,15</td><td class="p-2 text-center">4</td><td class="p-2 text-center bg-mint-50/40 font-bold text-mint-700">5</td><td class="p-2 text-center">4</td><td class="p-2 text-center">3</td></tr>
+                                    <tr><td class="p-2">Potentiel de développement</td><td class="p-2 text-center">0,05</td><td class="p-2 text-center">4</td><td class="p-2 text-center bg-mint-50/40">4</td><td class="p-2 text-center">3</td><td class="p-2 text-center">3</td></tr>
+                                    <tr><td class="p-2">Synergie technologique</td><td class="p-2 text-center">0,10</td><td class="p-2 text-center font-bold text-care-700">5</td><td class="p-2 text-center bg-mint-50/40">4</td><td class="p-2 text-center">3</td><td class="p-2 text-center">4</td></tr>
+                                    <tr><td class="p-2">Synergie commerciale</td><td class="p-2 text-center">0,10</td><td class="p-2 text-center font-bold text-care-700">5</td><td class="p-2 text-center bg-mint-50/40 font-bold text-mint-700">5</td><td class="p-2 text-center">4</td><td class="p-2 text-center">4</td></tr>
+                                    <tr class="bg-slate-900 text-white font-bold">
+                                        <td class="p-2.5">Note pondérée totale</td>
+                                        <td class="p-2.5 text-center">1,00</td>
+                                        <td class="p-2.5 text-center text-care-300">3,55</td>
+                                        <td class="p-2.5 text-center text-mint-300">3,65</td>
+                                        <td class="p-2.5 text-center">3,20</td>
+                                        <td class="p-2.5 text-center text-slate-300">2,75</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Étape B : Position concurrentielle -->
+                    <div>
+                        <h4 class="font-bold text-sm text-care-800 mb-2">Étape B : Évaluation de la Position Concurrentielle (Note / 5)</h4>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                                    <tr>
+                                        <th class="p-2.5">Facteur Clé de Succès (FCS)</th>
+                                        <th class="p-2.5 text-center">Poids</th>
+                                        <th class="p-2.5 text-center">DAS 1</th>
+                                        <th class="p-2.5 text-center bg-mint-50/70">DAS 2</th>
+                                        <th class="p-2.5 text-center">DAS 3</th>
+                                        <th class="p-2.5 text-center">DAS 4</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr><td class="p-2">Réseau de professionnels qualifiés</td><td class="p-2 text-center">0,25</td><td class="p-2 text-center">3</td><td class="p-2 text-center bg-mint-50/40">3</td><td class="p-2 text-center">2</td><td class="p-2 text-center">2</td></tr>
+                                    <tr><td class="p-2">Vérification et contrôle qualité</td><td class="p-2 text-center">0,20</td><td class="p-2 text-center">4</td><td class="p-2 text-center bg-mint-50/40">4</td><td class="p-2 text-center">4</td><td class="p-2 text-center">3</td></tr>
+                                    <tr><td class="p-2">Coordination personnalisée</td><td class="p-2 text-center">0,20</td><td class="p-2 text-center">4</td><td class="p-2 text-center bg-mint-50/40 font-bold text-mint-700">5</td><td class="p-2 text-center">4</td><td class="p-2 text-center">3</td></tr>
+                                    <tr><td class="p-2">Notoriété et confiance</td><td class="p-2 text-center">0,15</td><td class="p-2 text-center text-rose-600">2</td><td class="p-2 text-center bg-mint-50/40 text-rose-600">2</td><td class="p-2 text-center text-rose-600">2</td><td class="p-2 text-center text-rose-600">1</td></tr>
+                                    <tr><td class="p-2">Plateforme technologique</td><td class="p-2 text-center">0,10</td><td class="p-2 text-center">4</td><td class="p-2 text-center bg-mint-50/40">4</td><td class="p-2 text-center">3</td><td class="p-2 text-center">3</td></tr>
+                                    <tr><td class="p-2">Prix adaptés</td><td class="p-2 text-center">0,10</td><td class="p-2 text-center">3</td><td class="p-2 text-center bg-mint-50/40">3</td><td class="p-2 text-center">3</td><td class="p-2 text-center">3</td></tr>
+                                    <tr class="bg-slate-900 text-white font-bold">
+                                        <td class="p-2.5">Note pondérée totale</td>
+                                        <td class="p-2.5 text-center">1,00</td>
+                                        <td class="p-2.5 text-center text-care-300">3,35</td>
+                                        <td class="p-2.5 text-center text-mint-300">3,55</td>
+                                        <td class="p-2.5 text-center">3,00</td>
+                                        <td class="p-2.5 text-center text-slate-300">2,45</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualisation Matrice McKinsey & Décisions -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+                    <div>
+                        <h4 class="font-bold text-sm text-care-800 mb-2">Étape C : Positionnement sur les axes (0 à 6)</h4>
+                        <p class="text-[11px] text-slate-500 mb-3">Seuils du cours : &gt; 4 = Fort | 2 à 4 = Moyen | &lt; 2 = Faible. Les 4 DAS se situent dans la case centrale : <strong>Investissement sélectif et prudent</strong>.</p>
+                        <div class="relative h-72 w-full bg-slate-50 rounded-2xl p-2 border border-slate-200">
+                            <canvas id="mckinseyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5 text-xs">
+                        <div class="font-bold text-slate-900">Décisions stratégiques par ordre de priorité :</div>
+                        <div class="flex items-start gap-2">
+                            <span class="px-2 py-0.5 rounded bg-mint-600 text-white font-bold text-[10px]">1</span>
+                            <span><strong>DAS 2 (Seniors) :</strong> Concentrer les efforts (le plus proche de la zone « Croissance »).</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="px-2 py-0.5 rounded bg-care-600 text-white font-bold text-[10px]">2</span>
+                            <span><strong>DAS 1 (Infirmiers) :</strong> Lancer en même temps (forte synergie avec DAS 2).</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="px-2 py-0.5 rounded bg-amber-500 text-white font-bold text-[10px]">3</span>
+                            <span><strong>DAS 3 (Kiné) :</strong> Développer ensuite selon le recrutement de kinésithérapeutes.</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="px-2 py-0.5 rounded bg-slate-500 text-white font-bold text-[10px]">4</span>
+                            <span><strong>DAS 4 (Médecins) :</strong> Reporter (proche zone « Désinvestissement », concurrence & lois lourdes).</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CHOIX STRATÉGIQUES (PORTER, ANSOFF, CONCURRENCE) ==================== -->
+    <section id="strategies" class="py-16 lg:py-24 bg-slate-100/80 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Étape 2 • Choix Stratégiques</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Stratégies Génériques, de Croissance & Concurrentielles</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 mb-10">
+                <!-- 4.1 Porter & Ghertman -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-2">4.1 Stratégie Générique (Porter & Ghertman)</h3>
+                    <p class="text-xs text-slate-500 mb-5">Choix : <strong>La concentration fondée sur la différenciation</strong> (et non la domination par les coûts).</p>
+                    
+                    <div class="grid grid-cols-3 gap-2 text-xs mb-5">
+                        <div></div>
+                        <div class="p-2.5 rounded-xl bg-slate-100 font-bold text-center text-slate-700">Coûts moins élevés</div>
+                        <div class="p-2.5 rounded-xl bg-slate-100 font-bold text-center text-slate-700">Différenciation</div>
+                        
+                        <div class="p-2.5 rounded-xl bg-slate-100 font-bold flex items-center justify-center text-slate-700">Cible large</div>
+                        <div class="p-3 rounded-xl border border-slate-200 text-center text-slate-500">1. Domination par les coûts</div>
+                        <div class="p-3 rounded-xl border border-slate-200 text-center text-slate-500">2. Différenciation</div>
+                        
+                        <div class="p-2.5 rounded-xl bg-slate-100 font-bold flex items-center justify-center text-slate-700">Cible étroite</div>
+                        <div class="p-3 rounded-xl border border-slate-200 text-center text-slate-500">3. Concentration coûts réduits</div>
+                        <div class="p-3 rounded-xl bg-care-600 text-white font-bold text-center shadow-md">4. Concentration + Différenciation ✓</div>
+                    </div>
+
+                    <div class="space-y-2 text-xs text-slate-600">
+                        <p>• <strong>Pourquoi pas les coûts ?</strong> Dans la santé, confiance et qualité priment ; comprimer les coûts menacerait la qualité.</p>
+                        <p>• <strong>Différenciation ciblée :</strong> Diplômes vérifiés, interlocuteur unique, CareHome Assist, cible précise (seniors, dépendants et familles).</p>
+                        <p>• <strong>Pas d'intégration en amont :</strong> CareHome coordonne sans salarier les soignants (préférence pour des partenariats cliniques/mutuelles).</p>
+                    </div>
+                </div>
+
+                <!-- 4.3 Stratégie Concurrentielle & Océan Bleu -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">4.3 Stratégie Concurrentielle & Océan Bleu</h3>
+                        <p class="text-xs text-slate-500 mb-5">Position de <strong>Spécialiste</strong> aujourd'hui, de <strong>Challenger</strong> demain.</p>
+                        
+                        <div class="space-y-2.5 text-xs mb-5">
+                            <div class="p-3 rounded-xl bg-slate-50 flex justify-between items-center">
+                                <span class="font-bold text-slate-700">Leader / Suiveur</span>
+                                <span class="text-slate-500">Non retenus (CareHome innove et se différencie)</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-mint-50 border border-mint-200">
+                                <div class="font-bold text-mint-900">Spécialiste (Aujourd'hui)</div>
+                                <p class="text-slate-700 mt-0.5">Soins à domicile coordonnés pour seniors et personnes dépendantes.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-care-50 border border-care-200">
+                                <div class="font-bold text-care-900">Challenger (À moyen terme)</div>
+                                <p class="text-slate-700 mt-0.5">Attaque des plateformes du Groupe 1 (Omnidoc Santé, Sahha, My Health Assistance).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-care-900 to-slate-900 text-white text-xs leading-relaxed">
+                        <strong class="text-care-300">Stratégie « Océan Bleu » & Barrières à la mobilité :</strong> En occupant le créneau hybride libre (largeur d'offre + suivi personnalisé), CareHome évite la confrontation frontale. La double exigence (réseau large + coordination humaine) protège son avantage durable.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.2 Matrice d'Ansoff en 4 phases -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-xl text-slate-900 mb-2">4.2 Stratégies de Croissance Progressive (Matrice d'Ansoff)</h3>
+                <p class="text-xs text-slate-500 mb-6">Déploiement séquentiel en 4 phases pour maîtriser le risque (la diversification n'intervenant qu'après consolidation de la rentabilité).</p>
+                
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-5 rounded-2xl bg-care-50 border border-care-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-extrabold text-care-700">PHASE 1</span>
+                            <span class="px-2 py-0.5 rounded bg-care-600 text-white text-[10px] font-bold">0 à 6 mois</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">Pénétration de marché</h4>
+                        <p class="text-[11px] text-care-800 font-medium mb-2">Produits existants × Marchés existants</p>
+                        <p class="text-xs text-slate-600">Lancement dans une ville pilote, offre de lancement, parrainage, partenariats cliniques/associations, campagne Instagram & Facebook.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-mint-50 border border-mint-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-extrabold text-mint-700">PHASE 2</span>
+                            <span class="px-2 py-0.5 rounded bg-mint-600 text-white text-[10px] font-bold">6 à 18 mois</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">Développement de marché</h4>
+                        <p class="text-[11px] text-mint-800 font-medium mb-2">Produits existants × Nouveaux marchés</p>
+                        <p class="text-xs text-slate-600">Extension du même service vers de nouvelles villes marocaines, au rythme du recrutement local de professionnels.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-extrabold text-indigo-700">PHASE 3</span>
+                            <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">12 à 24 mois</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">Développement de produit</h4>
+                        <p class="text-[11px] text-indigo-800 font-medium mb-2">Nouveaux produits × Marchés existants</p>
+                        <p class="text-xs text-slate-600">Formule Premium, CareHome Assist amélioré, téléconsultation, suivi régulier, déploiement DAS 3 puis DAS 4.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-extrabold text-amber-700">PHASE 4</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">Plus tard</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm">Diversification</h4>
+                        <p class="text-[11px] text-amber-800 font-medium mb-2">Nouveaux produits × Nouveaux marchés</p>
+                        <p class="text-xs text-slate-600">Offres B2B pour mutuelles, entreprises (aide aux salariés aidants) et établissements de santé (stratégie la plus risquée).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PLAN DE LANCEMENT QQOQCCP & OBJECTIFS SMART ==================== -->
+    <section id="lancement" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-care-600 font-bold text-xs uppercase tracking-widest">Opérationnalisation • Plan d'Action</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Plan de Lancement (QQOQCCP) & Objectifs SMART</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 mb-12">
+            <!-- Méthode QQOQCCP -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 class="font-display font-bold text-xl text-slate-900 mb-5">5. Méthode QQOQCCP</h3>
+                <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+                    <div class="py-3 grid sm:grid-cols-3 gap-2">
+                        <span class="font-extrabold text-care-700">Pourquoi ?</span>
+                        <span class="sm:col-span-2 text-slate-700">Rendre les soins à domicile simples, accessibles et rassurants.</span>
+                    </div>
+                    <div class="py-3 grid sm:grid-cols-3 gap-2">
+                        <span class="font-extrabold text-care-700">Qui ?</span>
+                        <span class="sm:col-span-2 text-slate-700">L'équipe CareHome, pour les patients, les familles et les professionnels de santé.</span>
+                    </div>
+                    <div class="py-3 grid sm:grid-cols-3 gap-2">
+                        <span class="font-extrabold text-care-700">Quoi ?</span>
+                        <span class="sm:col-span-2 text-slate-700">Recruter 20 professionnels, obtenir 100 réservations, lancer le site web et les réseaux sociaux.</span>
+                    </div>
+                    <div class="py-3 grid sm:grid-cols-3 gap-2">
+                        <span class="font-extrabold text-care-700">Où ?</span>
+                        <span class="sm:col-span-2 text-slate-700">Une ville pilote au Maroc, puis extension progressive.</span>
+                    </div>
+                    <div class="py-3 grid sm:grid-cols-3 gap-2">
+                        <span class="font-extrabold text-care-700">Quand ?</span>
+                        <span class="sm:col-span-2 text-slate-700">Les 3 premiers mois (recrutement & réservations), puis les 6 premiers mois (notoriété, trafic & engagement).</span>
+                    </div>
+                    <div class="py-3 grid sm:grid-cols-3 gap-2">
+                        <span class="font-extrabold text-care-700">Comment ?</span>
+                        <span class="sm:col-span-2 text-slate-700">Plateforme web, Instagram, Facebook, partenariats avec cliniques et associations.</span>
+                    </div>
+                    <div class="py-3 grid sm:grid-cols-3 gap-2">
+                        <span class="font-extrabold text-care-700">Combien ?</span>
+                        <span class="sm:col-span-2 text-slate-700">Budget à définir avec la fixation des tarifs, commissions et abonnements.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Les 3 Niveaux de Planification -->
+            <div class="lg:col-span-5 space-y-4">
+                <div class="bg-slate-900 text-white p-6 rounded-3xl shadow-md">
+                    <span class="text-xs font-bold uppercase tracking-wider text-care-400">Niveau 1 • Stratégique (Direction)</span>
+                    <h4 class="font-display font-bold text-lg mt-1">Vision Long Terme</h4>
+                    <p class="text-sm text-slate-300 mt-2">Devenir la référence du soin à domicile coordonné au Maroc.</p>
+                </div>
+                <div class="bg-care-700 text-white p-6 rounded-3xl shadow-md">
+                    <span class="text-xs font-bold uppercase tracking-wider text-care-200">Niveau 2 • Tactique (Moyen Terme)</span>
+                    <h4 class="font-display font-bold text-lg mt-1">Déploiement & Offres</h4>
+                    <p class="text-sm text-care-50 mt-2">Recruter les professionnels, lancer les formules Standard et Premium, étendre à de nouvelles villes.</p>
+                </div>
+                <div class="bg-mint-700 text-white p-6 rounded-3xl shadow-md">
+                    <span class="text-xs font-bold uppercase tracking-wider text-mint-200">Niveau 3 • Opérationnel (Quotidien)</span>
+                    <h4 class="font-display font-bold text-lg mt-1">Exécution & Réactivité</h4>
+                    <p class="text-sm text-mint-50 mt-2">Publier 3 posts par semaine, répondre aux demandes sous 24 h, traiter les réclamations.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau des 5 Objectifs SMART -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-12">
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-5">Tableau de Bord : Les 5 Objectifs SMART de Lancement</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="p-5 rounded-2xl bg-care-50 border border-care-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-care-700">1. Réseau de pros</span>
+                        <div class="font-display text-3xl font-extrabold text-slate-900 mt-2">20</div>
+                        <p class="text-xs text-slate-600 mt-1">Professionnels de santé qualifiés et vérifiés</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-care-200/60 text-xs font-bold text-care-800">Délai : 3 mois</div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-mint-50 border border-mint-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-mint-700">2. Réservations</span>
+                        <div class="font-display text-3xl font-extrabold text-slate-900 mt-2">100</div>
+                        <p class="text-xs text-slate-600 mt-1">Réservations confirmées de soins à domicile</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-mint-200/60 text-xs font-bold text-mint-800">Délai : 3 mois</div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-700">3. Notoriété digitale</span>
+                        <div class="font-display text-3xl font-extrabold text-slate-900 mt-2">2 000</div>
+                        <p class="text-xs text-slate-600 mt-1">Abonnés sur Facebook et Instagram</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-indigo-200/60 text-xs font-bold text-indigo-800">Délai : 6 mois</div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-50 border border-amber-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-700">4. Engagement</span>
+                        <div class="font-display text-3xl font-extrabold text-slate-900 mt-2">&ge; 5 %</div>
+                        <p class="text-xs text-slate-600 mt-1">Taux d'engagement sur les réseaux sociaux</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-amber-200/60 text-xs font-bold text-amber-800">Délai : 6 mois</div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-rose-50 border border-rose-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-rose-700">5. Site web</span>
+                        <div class="font-display text-2xl font-extrabold text-slate-900 mt-2">1 000 / mois</div>
+                        <p class="text-xs text-slate-600 mt-1">Visiteurs uniques &amp; <strong>5 % de conversion</strong></p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-rose-200/60 text-xs font-bold text-rose-800">Délai : 6 mois</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conclusion & Conditions de Réussite -->
+        <div class="bg-gradient-to-br from-slate-900 via-care-950 to-slate-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl">
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold mb-4">Synthèse Finale & Prochaines Étapes (Étape 3)</h3>
+            <p class="text-sm text-slate-300 max-w-3xl mb-6">
+                CareHome doit convertir ses ressources en confiance et qualité de service. La réussite de cette stratégie repose sur 3 conditions majeures à valider lors de l'Étape 3 (étude de marché par questionnaire et entretiens) :
+            </p>
+            <div class="grid md:grid-cols-3 gap-4 text-xs">
+                <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                    <div class="font-bold text-mint-300 text-sm mb-1">1. Réseau vérifié</div>
+                    <p class="text-slate-200">Construire un réseau suffisant et diversifié de professionnels validés garantissant une haute réactivité de matching.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                    <div class="font-bold text-care-300 text-sm mb-1">2. Capital Confiance</div>
+                    <p class="text-slate-200">Bâtir la confiance malgré l'absence de notoriété initiale via les contrôles qualité, la protection des données et les partenariats.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                    <div class="font-bold text-amber-300 text-sm mb-1">3. Tarification & Financement</div>
+                    <p class="text-slate-200">Fixer des tarifs, commissions et abonnements alignés sur le pouvoir d'achat tout en couvrant les coûts de qualité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-base text-slate-900">Care<span class="text-care-600">Home</span></span>
+                <span>— « Votre santé, notre mission »</span>
+            </div>
+            <div class="text-center sm:text-right">
+                Cours de Management Stratégique • Licence Marketing et Transformation Digitale • Encadrante : Pr. Sara LEBBAR (2026/2027)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Boîte de notification personnalisée (remplace alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 text-xs flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5 text-mint-400 shrink-0"></i>
+        <span id="toast-message">Action enregistrée.</span>
+    </div>
+
+    <!-- ==================== SCRIPTS INTERACTIFS ==================== -->
+    <script>
+        // Initialisation des icônes Lucide
+        lucide.createIcons();
+
+        // Menu mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Système d'onglets (Analyse Interne)
+        function switchTab(group, tabName) {
+            document.querySelectorAll(`.tab-content-${group}`).forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll(`.tab-btn-${group}`).forEach(btn => {
+                btn.classList.remove('bg-care-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+
+            document.getElementById(`tab-${group}-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${group}-${tabName}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-care-600', 'text-white', 'shadow-sm');
+        }
+
+        // Toast personnalisé
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        // Simulateur CareHome Assist
+        const assistPresets = {
+            senior: "Accompagnement quotidien et garde-malade bienveillante pour personne âgée à domicile (aide à la mobilité, repas et suivi régulier).",
+            infirmier: "Soins infirmiers à domicile : changement de pansement post-opératoire et surveillance des constantes chaque matin.",
+            kine: "Séances de kinésithérapie et rééducation fonctionnelle à domicile suite à une hospitalisation.",
+            medecin: "Demande de consultation médicale à domicile (Note : DAS 4 actuellement reporté dans la feuille de route stratégique)."
+        };
+
+        function selectAssistPreset(type) {
+            document.getElementById('assist-input').value = assistPresets[type];
+            generateAssistSummary();
+        }
+
+        function generateAssistSummary() {
+            const input = document.getElementById('assist-input').value.trim();
+            if (!input) {
+                showToast("Veuillez saisir ou sélectionner un besoin avant de lancer l'assistant.");
+                return;
+            }
+
+            const lower = input.toLowerCase();
+            let dasLabel = "DAS 2 • Seniors & Garde-malade (Priorité 1)";
+            let recommendation = "Affectation recommandée : Auxiliaire de vie / Garde-malade diplômé(e) avec suivi continu.";
+
+            if (lower.includes('infirm') || lower.includes('pansement') || lower.includes('injection') || lower.includes('piqûre')) {
+                dasLabel = "DAS 1 • Soins Infirmiers (Priorité 2)";
+                recommendation = "Affectation recommandée : Infirmier(ère) diplômé(e) d'État vérifié(e) — intervention rapide.";
+            } else if (lower.includes('kiné') || lower.includes('rééducation') || lower.includes('massage')) {
+                dasLabel = "DAS 3 • Kinésithérapie (Phase 2)";
+                recommendation = "Affectation recommandée : Kinésithérapeute diplômé(e) selon disponibilité locale.";
+            } else if (lower.includes('médecin') || lower.includes('docteur') || lower.includes('consultation')) {
+                dasLabel = "DAS 4 • Médecins (Reporté — Partenariat clinique)";
+                recommendation = "Orientation vers un établissement partenaire ou téléconsultation selon réglementation.";
+            }
+
+            document.getElementById('assist-das-badge').textContent = dasLabel;
+            document.getElementById('assist-summary-text').innerHTML = `
+                <strong>Besoin reformulé :</strong> « ${input} »<br>
+                <span class="text-slate-600 mt-1 block">${recommendation}</span>
+            `;
+            document.getElementById('assist-output').classList.remove('hidden');
+        }
+
+        function confirmAssistBooking() {
+            showToast("Fiche transmise à votre coordinateur unique CareHome. Réponse garantie sous 24h !");
+        }
+
+        // Graphiques Chart.js au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            // 1. Carte des Groupes Stratégiques
+            const ctxGroups = document.getElementById('strategicGroupsChart').getContext('2d');
+            new Chart(ctxGroups, {
+                type: 'bubble',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Groupe 1 : Offres diversifiées',
+                            data: [
+                                { x: 4, y: 4, r: 10, name: 'Omnidoc Santé' },
+                                { x: 5, y: 4, r: 10, name: 'My Health Assistance' },
+                                { x: 5, y: 3, r: 10, name: 'Sahha' }
+                            ],
+                            backgroundColor: 'rgba(16, 185, 129, 0.85)',
+                            borderColor: '#047857',
+                            borderWidth: 1.5
+                        },
+                        {
+                            label: 'Groupe 2 : Spécialistes accompagnement',
+                            data: [
+                                { x: 2, y: 5, r: 10, name: 'RdaHOME' },
+                                { x: 3, y: 5, r: 10, name: 'Inaya by Locamed' }
+                            ],
+                            backgroundColor: 'rgba(245, 158, 11, 0.85)',
+                            borderColor: '#b45309',
+                            borderWidth: 1.5
+                        },
+                        {
+                            label: 'Groupe 3 : Plateformes généralistes / ciblées',
+                            data: [
+                                { x: 3, y: 4, r: 10, name: 'Medecin-a-domicile.ma' },
+                                { x: 3, y: 2, r: 10, name: 'DabaDoc' }
+                            ],
+                            backgroundColor: 'rgba(99, 102, 241, 0.85)',
+                            borderColor: '#4338ca',
+                            borderWidth: 1.5
+                        },
+                        {
+                            label: 'CareHome (Positionnement cible hybride)',
+                            data: [
+                                { x: 4, y: 5, r: 14, name: 'CareHome (Cible)' }
+                            ],
+                            backgroundColor: 'rgba(225, 29, 72, 0.95)',
+                            borderColor: '#0f172a',
+                            borderWidth: 2.5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            min: 1, max: 5.5,
+                            title: { display: true, text: 'Étendue de la gamme (1 = ciblée → 5 = très diversifiée)', font: { size: 11, weight: 'bold' } }
+                        },
+                        y: {
+                            min: 1, max: 5.5,
+                            title: { display: true, text: 'Spécialisation domicile (1 = faible → 5 = forte)', font: { size: 11, weight: 'bold' } }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `${ctx.raw.name} (Gamme: ${ctx.raw.x}/5, Spéc.: ${ctx.raw.y}/5)`
+                            }
+                        },
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // 2. Matrice McKinsey
+            const ctxMckinsey = document.getElementById('mckinseyChart').getContext('2d');
+            new Chart(ctxMckinsey, {
+                type: 'bubble',
+                data: {
+                    datasets: [
+                        {
+                            label: 'DAS 2 : Seniors (Priorité 1)',
+                            data: [{ x: 3.55, y: 3.65, r: 14 }],
+                            backgroundColor: 'rgba(16, 185, 129, 0.9)',
+                            borderColor: '#065f46',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'DAS 1 : Soins infirmiers (Priorité 2)',
+                            data: [{ x: 3.35, y: 3.55, r: 13 }],
+                            backgroundColor: 'rgba(2, 132, 199, 0.9)',
+                            borderColor: '#075985',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'DAS 3 : Kinésithérapie (Priorité 3)',
+                            data: [{ x: 3.00, y: 3.20, r: 11 }],
+                            backgroundColor: 'rgba(245, 158, 11, 0.9)',
+                            borderColor: '#92400e',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'DAS 4 : Médecins (Priorité 4)',
+                            data: [{ x: 2.45, y: 2.75, r: 10 }],
+                            backgroundColor: 'rgba(100, 116, 139, 0.85)',
+                            borderColor: '#334155',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            min: 0, max: 6,
+                            ticks: { stepSize: 2 },
+                            title: { display: true, text: 'Position concurrentielle (0 à 6)', font: { size: 11, weight: 'bold' } }
+                        },
+                        y: {
+                            min: 0, max: 6,
+                            ticks: { stepSize: 2 },
+                            title: { display: true, text: 'Attrait du marché (0 à 6)', font: { size: 11, weight: 'bold' } }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `${ctx.dataset.label} — Position: ${ctx.raw.x} | Attrait: ${ctx.raw.y}`
+                            }
+                        },
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
